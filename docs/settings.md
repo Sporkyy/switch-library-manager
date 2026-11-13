@@ -152,9 +152,7 @@ When `move_scan_files_to_library` is enabled, Organize imports recognized Switch
 
 ## Network-share organization
 
-Some macOS and Linux filesystems, including SMB shares and some NFS and FUSE mounts, do not support exclusive renames. If an exclusive rename fails with an unsupported-operation or invalid-argument error (or, on Linux, because the kernel lacks `renameat2`), SLM automatically checks the destination with `Lstat` and retries using the standard OS rename. An existing destination, including a directory or dangling symbolic link, cancels the move. An inspection error other than a missing destination also cancels the move. No additional setting is needed, and other rename errors do not trigger this fallback.
-
-This applies to both ordinary moves and the final rename of a temporary cross-filesystem copy. The first fallback after SLM starts logs a warning in `slm.log`; every fallback is also logged at debug level. The destination check provides best-effort collision protection: another application or SMB client could create the destination between the check and rename, and that file could then be overwritten. Avoid concurrent changes to the library while organizing. Windows always uses exclusive renames.
+Some macOS and Linux filesystems, including SMB shares, do not support exclusive renames (or on Linux CIFS, ignore `RENAME_NOREPLACE`). When exclusive rename is unavailable, SLM refuses to silently overwrite destinations: it falls back to copying to a destination opened exclusively with `O_CREATE|O_EXCL`, verifies the copy before removing the source, and retains partial or uncertain destinations rather than risking data loss. See [docs/organize-smb.md](organize-smb.md) for platform details and diagnostics.
 
 ## Internal cache
 
