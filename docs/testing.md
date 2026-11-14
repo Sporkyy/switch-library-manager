@@ -39,6 +39,8 @@ Race testing requires `CGO_ENABLED=1` and a compatible C compiler. The command f
 
 Backend tests exercise real Go logic using temporary files/databases, filename-only fallback data, synthetic parser fixtures, and local HTTP servers. Organization/cleanup must never run against a user's library. No real encrypted Switch images or proprietary keys are required.
 
+For cross-platform SMB/NAS mount verification (`SLM_FILE_ID_TEST_ROOTS`, `SLM_ORGANIZE_TEST_ROOT`), see [testing-mounts.md](testing-mounts.md).
+
 Settings and key state are process-global. Tests requiring a fresh singleton must run in a separate subprocess; do not assume a second temporary folder resets the singleton or run those cases in parallel within one process.
 
 Browser tests serve `src/frontend` unchanged. Before its scripts run, the harness installs simulated `window.go.app.App` and `window.runtime` implementations. Generated Wails wrappers remain real. The bridge records calls and supports queued successes, failures, deferred responses, and runtime events. It simulates all native dialogs, file-manager actions, exports, and restart: it never launches the desktop executable or performs organization on host files. Unexpected bridge/runtime calls, console/page errors, HTTP failures, and external requests fail validation. Images are served locally.
