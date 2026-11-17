@@ -159,7 +159,7 @@ When the library and the scan folders hold more than one copy of the same title,
 
 ## Network-share organization
 
-Some macOS and Linux filesystems, including SMB shares, do not support exclusive renames (or on Linux CIFS, ignore `RENAME_NOREPLACE`). When exclusive rename is unavailable, SLM refuses to silently overwrite destinations: it falls back to copying to a destination opened exclusively with `O_CREATE|O_EXCL`, verifies the copy before removing the source, and retains partial or uncertain destinations rather than risking data loss. See [docs/organize-smb.md](organize-smb.md) for platform details and diagnostics.
+Some macOS and Linux filesystems, including SMB shares, do not support exclusive renames (or on Linux CIFS, ignore `RENAME_NOREPLACE`). When exclusive rename is unavailable, SLM refuses to silently overwrite destinations: for same-filesystem moves it claims the destination with an empty `O_CREATE|O_EXCL` placeholder, re-verifies the source and placeholder, and performs a server-side rename over the placeholder; for cross-filesystem moves it falls back to copying to an exclusively created destination and verifies the copy before removing the source. Partial or uncertain destinations are retained rather than risking data loss. See [docs/organize-smb.md](organize-smb.md) for platform details and diagnostics.
 
 ## Internal cache
 
