@@ -1492,7 +1492,7 @@ $(function () {
                             refitColumnsOnResize(this);
                         },
                         initialSort:[
-                            {column:"latest_update_date", dir:"desc"}, //sort by this first
+                            {column:"Attributes.name", dir:"asc"}, //sort by this first
                         ],
                         data: state.updates,
                         columns: [
@@ -1540,7 +1540,6 @@ $(function () {
                         },
                         sortOrderReverse:true,
                         initialSort:[
-                            {column:"dlc.release_date", dir:"desc"},
                             {column:"game.name", dir:"asc"},
                             {column:"dlc.name", dir:"asc"},
                             {column:"dlc.id", dir:"asc"},

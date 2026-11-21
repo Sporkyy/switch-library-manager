@@ -184,7 +184,7 @@ test("layout changes are saved at once, and a failed save's error message does n
     assert.ok(logged.some(values => values.includes("disk full")));
 });
 
-test("Missing DLC sorts newest releases across games and exports dates with blanks for unknowns", async () => {
+test("Missing DLC sorts by game title first and exports dates with blanks for unknowns", async () => {
     const start = appSource.indexOf("        function loadTab(target) {");
     const end = appSource.indexOf('\n        $("body").on("click", ".folder-set"', start);
     let options;
@@ -252,8 +252,8 @@ test("Missing DLC sorts newest releases across games and exports dates with blan
     table.modules.sort.setSort(options.initialSort);
     table.modules.sort.sort(table.rowManager.rows);
     assert.deepEqual(table.rowManager.rows.map(row => row.getData().dlc.id), [
-        "0100000000031001", "0100000000011001", "0100000000011002", "0100000000011003",
-        "0100000000021001", "0100000000011004", "0100000000011005", "0100000000021002"
+        "0100000000011001", "0100000000011002", "0100000000011004", "0100000000011003",
+        "0100000000011005", "0100000000021001", "0100000000021002", "0100000000031001"
     ]);
 
     const dateColumn = options.columns.find(value => value.field === "dlc.release_date");
@@ -263,7 +263,7 @@ test("Missing DLC sorts newest releases across games and exports dates with blan
     await exportTableXLSX(table, "missing_dlc", async value => {report = value;});
     assert.deepEqual(report.headers, ["Missing DLC", "DLC ID", "Release date", "Title", "Title ID"]);
     assert.deepEqual(report.rows.map(row => row[2]), [
-        "2026-10-28", "2024-01-02", "2024-01-02", "2024-01-02", "2024-01-02", "2023-12-31", "", ""
+        "2024-01-02", "2024-01-02", "2023-12-31", "2024-01-02", "", "2024-01-02", "", "2026-10-28"
     ]);
     let csv;
     table.modules.download.downloaders.csv(table.modules.download.generateExportList("all"), {bom: true}, content => csv = content);
